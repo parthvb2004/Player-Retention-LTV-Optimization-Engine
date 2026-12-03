@@ -1,0 +1,14 @@
+﻿numpy
+pandas
+scipy
+statsmodels
+scikit-learn
+xgboost
+lifelines
+duckdb
+matplotlib
+seaborn
+streamlit
+anthropic
+jupyter
+pytest
