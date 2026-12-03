@@ -1,0 +1,7 @@
+# Phase 2: SQL & Exploratory Data Analysis Findings
+
+## Key Insights
+- **Funnel Drop-off:** The steepest drop occurs immediately between install and Day 1 (50,000 installs → 17,503 active on D1, a 65.0% drop), tapering to 8,407 on D7 and 3,145 on D30, with 1,470 total payers (2.94% of installs).
+- **Channel Quality vs. Monetization:** `organic` leads on both retention (D1: 0.381, D7: 0.199, D30: 0.083) and monetization (ARPU: $0.427, payer rate: 3.19%), followed closely by `paid_social` on ARPU ($0.417; D1: 0.348, D7: 0.168, D30: 0.061), while `ads_network` lags on both retention (D1: 0.322, D7: 0.138, D30: 0.045) and ARPU ($0.250; payer rate: 2.67%).
+- **30-Day LTV Trajectory:** Cumulative revenue per install is still rising steadily at Day 30 rather than flatlining (~$0.31 for `organic`, ~$0.29 for `paid_social`, and ~$0.19 for `ads_network`), meaning LTV models need a longer post-install horizon or tail modeling rather than cutting off prematurely.
+- **Revenue Concentration (Whale Effect):** The top payer decile (decile 1) generates 54.0% ($9,976) of payer revenue—and the top three deciles combined drive 79.4%—so retention offers should prioritize high-value players at risk of churning instead of blanket incentives.
