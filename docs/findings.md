@@ -8,12 +8,11 @@
 
 ## Phase 3: Survival Analysis & A/B Test Findings
 
-1. **Longest-Lasting Channel & Log-Rank Significance:** `organic` keeps players longest—with Kaplan–Meier survival probabilities of `0.505` at Day 1, `0.274` at Day 7, and `0.112` at Day 30 (ahead of `paid_social` at `0.455` / `0.223` / `0.083` and `ads_network` at `0.416` / `0.184` / `0.059`). The multivariate log-rank test (`chi2 = 440.9`, `p = 1.80e-96`) confirms the differences across channel survival curves are statistically real and not random noise.
-2. **Cox Proportional Hazards Ratios:** Relative to the reference categories (`ads_network`, `BR`, `android`, `A`), `channel_organic` has a hazard ratio (`exp(coef)`) of `0.781` (95% CI: `0.763–0.800`, `p = 0.000`) and `channel_paid_social` has `0.896` (95% CI: `0.877–0.916`, `p = 0.000`). Country (`country_GB`: `0.986`, `country_ID`: `0.982`, `country_IN`: `0.983`, `country_US`: `0.980`; all `p >= 0.184`) and device (`device_ios`: `0.994`, `p = 0.549`) have hazard ratios near `1.0` with non-significant p-values. `ab_group_B` has a hazard ratio of `0.965` (95% CI: `0.948–0.983`, `p = 0.000`), closely matching the planted `~0.955` effect.
-3. **D7 A/B Test Result:** Group `B` did **not** achieve a statistically significant win on the primary D7 metric at `alpha = 0.05`: D7 retention was `0.1712` in `B` vs. `0.1651` in `A`, an absolute lift of `+0.0061` (`+0.61` percentage points; `+3.68%` relative lift), with a 95% confidence interval of `[-0.0005, 0.0126]` and `p = 0.0696`.
-4. **D1, D30, and Revenue Effects:**
-   - **D1:** `0.3543` (`B`) vs. `0.3458` (`A`) — `+0.0086` (`+0.86` pts, `+2.48%` relative lift), 95% CI `[0.0002, 0.0169]`, `p = 0.0447` (borderline under raw `0.05`, and above the Bonferroni-adjusted threshold of `0.05 / 3 ≈ 0.0167` across multiple retention metrics).
-   - **D30:** `0.0645` (`B`) vs. `0.0613` (`A`) — `+0.0031` (`+0.31` pts, `+5.09%` relative lift), 95% CI `[-0.0011, 0.0074]`, `p = 0.1505` (not statistically significant).
-   - **Revenue (ARPU):** `$0.400` (`B`) vs. `$0.339` (`A`) — `+$0.061` difference, with a 2,000-sample bootstrap 95% CI of `[-0.020, 0.146]`, which spans zero and leaves revenue impact inconclusive.
-5. **MDE & Sample Size Adequacy:** With `25,000` players per arm, `alpha = 0.05`, and `80%` power, the minimum detectable effect (MDE) on D7 is `0.94` percentage points (`~22,155` players per arm are needed for a `+1.0` pt lift, and `~87,594` per arm for `+0.5` pts). Because the observed D7 lift (`+0.61` pts) is smaller than the `0.94` pt MDE, the test was not large enough to reliably detect a sub-point lift at `80%` power.
-6. **Recommendation:** **Hold / do not ship solely on D7 significance yet**—run the experiment longer or expand sample size to confirm whether the true lift clears the MDE and translates into positive revenue. While randomization passed validity checks (sample ratio `p = 0.436`, channel balance `p = 0.173`) and survival/Cox modeling shows a real reduction in churn hazard (`HR = 0.965`), the D7 and revenue confidence intervals still include zero/inconclusive noise, so this data cannot prove a statistically conclusive D7 or ARPU gain without more power or longer observation.
+What to write in docs/findings.md
+1. Organic players survive longest (day-30 survival 11.2% vs 8.3% paid_social vs 5.9% ads_network); log-rank p < 1e-95.
+2. Hazard ratios vs ads_network: organic 0.78, paid_social 0.90. Country and device show no significant effect on lifetime.
+3. New onboarding (B) cuts the churn hazard by about 3.5% (HR 0.965, CI 0.948 to 0.983); this matches the planted effect.
+4. Pre-specified D7 test: +0.61 pts, CI -0.05 to +1.26, p = 0.070, inconclusive. D1 and D30 are directionally positive but don't survive multiple-testing correction.
+5. ARPU difference (+$0.061) has a CI spanning zero, so inconclusive.
+6. The test's MDE is 0.94 pts; it was underpowered for the true effect, which would need about 60k players per arm to detect.
+7. Recommendation: the flow plausibly helps. Run a larger test with survival as the primary analysis, or ship it as a low-risk change if there's no harm on guardrail metrics.
